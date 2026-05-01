@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Inter, sans-serif; font-size: 12px; color: #333; padding: 16px; background: #fff; }
+    h2 { font-size: 14px; margin-bottom: 12px; color: #000; }
+    p { color: #666; margin-bottom: 16px; line-height: 1.5; }
+    .btn { display: block; width: 100%; padding: 10px; border: none; border-radius: 6px;
+           font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 8px; }
+    .btn-primary { background: #0D99FF; color: #fff; }
+    .btn-secondary { background: #f0f0f0; color: #333; }
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .status { padding: 8px; background: #f7f7f7; border-radius: 4px; margin-top: 12px;
+              font-size: 11px; color: #666; display: none; }
+    .status.show { display: block; }
+    .status.success { background: #e6f7e6; color: #0a7d0a; }
+    .section { margin-bottom: 16px; }
+    .divider { border: none; border-top: 1px solid #eee; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <h2>Figma-AE Bridge</h2>
+  <p>Export Figma layers as JSON for After Effects import.</p>
+
+  <div class="section">
+    <button class="btn btn-primary" id="export-selection">Export Selection</button>
+    <button class="btn btn-secondary" id="export-all">Export Entire Page</button>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <p style="font-size: 11px; color: #999;">
+      Select layers in Figma, click Export, then paste the JSON into the AE panel.
+    </p>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <script>
+    document.getElementById("export-selection").onclick = () => {
+      parent.postMessage({ pluginMessage: { type: "export-selection" } }, "*");
+      showStatus("Exporting selection...");
+    };
+
+    document.getElementById("export-all").onclick = () => {
+      parent.postMessage({ pluginMessage: { type: "export-all" } }, "*");
+      showStatus("Exporting page...");
+    };
+
+    function showStatus(msg, type = "") {
+      const el = document.getElementById("status");
+      el.textContent = msg;
+      el.className = "status show " + type;
+    }
+
+    onmessage = (event) => {
+      const msg = event.data.pluginMessage;
+      if (msg.type === "export-data") {
+        // Copy to clipboard
+        navigator.clipboard.writeText(msg.data).then(() => {
+          showStatus("Copied to clipboard! Paste into AE panel.", "success");
+        }).catch(() => {
+          // Fallback: show in textarea
+          showStatus("Copy the JSON below manually.", "success");
+          const ta = document.createElement("textarea");
+          ta.value = msg.data;
+          ta.style.width = "100%";
+          ta.style.height = "200px";
+          ta.style.marginTop = "8px";
+          document.body.appendChild(ta);
+        });
+      }
+    };
+  </script>
+</body>
+</html>

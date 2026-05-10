@@ -1,6 +1,8 @@
+﻿# figma-ae-bridge
+
 # Figma-AE Bridge
 
-> Robust Figma-to-After Effects layer transfer — Figma plugin + AE CEP panel. Handles auto-layout, components, text, blend modes, and effects.
+> Robust Figma-to-After Effects layer transfer â€” Figma plugin + AE CEP panel. Handles auto-layout, components, text, blend modes, and effects.
 
 ![Figma](https://img.shields.io/badge/Figma-Plugin-blue)
 ![After%20Effects](https://img.shields.io/badge/After%20Effects-CEP-orange)
@@ -9,7 +11,7 @@
 
 ## The Problem
 
-The Figma → After Effects workflow is broken. Existing tools (AEUX, Overlord) are buggy:
+The Figma â†’ After Effects workflow is broken. Existing tools (AEUX, Overlord) are buggy:
 - Layer positions get offset after transfer
 - Complex hierarchies break
 - Text layers don't transfer correctly
@@ -20,19 +22,19 @@ The Figma → After Effects workflow is broken. Existing tools (AEUX, Overlord) 
 ## The Solution
 
 A two-part bridge:
-1. **Figma Plugin** — extracts complete layer hierarchy as structured JSON
-2. **AE Panel** — reads JSON and recreates layers with correct transforms
+1. **Figma Plugin** â€” extracts complete layer hierarchy as structured JSON
+2. **AE Panel** â€” reads JSON and recreates layers with correct transforms
 
 ```bash
 # Install Figma Plugin
 1. Open Figma Desktop
-2. Go to Plugins → Development → Import plugin from manifest
+2. Go to Plugins â†’ Development â†’ Import plugin from manifest
 3. Select figma-plugin/manifest.json
 
 # Install AE Panel
 1. Copy ae-panel/ to: C:\Program Files\Adobe\Adobe After Effects CC 2024\Support Files\Scripts\ScriptUI Panels\
 2. Restart After Effects
-3. Window → Figma-AE Bridge
+3. Window â†’ Figma-AE Bridge
 ```
 
 ## Features
@@ -76,9 +78,9 @@ A two-part bridge:
 
 1. Design in Figma
 2. Select layers to transfer
-3. Run Figma plugin → Export Selection
+3. Run Figma plugin â†’ Export Selection
 4. JSON is copied to clipboard
-5. Open AE Panel → Paste JSON → Import
+5. Open AE Panel â†’ Paste JSON â†’ Import
 6. Layers appear in your AE comp with correct positions and styles
 
 ## Limitations
@@ -87,11 +89,11 @@ A two-part bridge:
 - Image fills not yet supported
 - Component overrides not preserved
 - Boolean operations not supported
-- Export is one-directional (Figma → AE only)
+- Export is one-directional (Figma â†’ AE only)
 
 ## Future Plans
 
-- [ ] Bidirectional sync (AE changes → Figma)
+- [ ] Bidirectional sync (AE changes â†’ Figma)
 - [ ] Gradient fill support
 - [ ] Image fill export
 - [ ] Component override preservation
@@ -100,8 +102,89 @@ A two-part bridge:
 
 ## Contributing
 
-Contributions welcome! The Figma plugin API and AE ExtendScript API both have limitations — help expanding support is appreciated.
+Contributions welcome! The Figma plugin API and AE ExtendScript API both have limitations â€” help expanding support is appreciated.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT License â€” see [LICENSE](LICENSE) for details.
+
+
+## Installation
+
+### Prerequisites
+
+- Python 3.8 or higher
+- pip (Python package manager)
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/darshd9941/figma-ae-bridge.git
+cd figma-ae-bridge
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Environment Setup
+
+1. Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Edit .env and add your API keys:
+   ```bash
+   # Required for Claude vision features
+   ANTHROPIC_API_KEY=your-api-key-here
+   ```
+
+## Usage
+
+### Web App (if applicable)
+
+```bash
+streamlit run app.py
+```
+
+### CLI Usage
+
+```bash
+python main.py --help
+```
+
+### Python API
+
+```python
+from module import MainClass
+
+# Initialize the tool
+tool = MainClass()
+
+# Use the tool
+result = tool.process("input")
+print(result)
+```
+
+## Configuration
+
+- .env - Environment variables (API keys, settings)
+- config.yaml - Configuration file (if applicable)
+
+## Examples
+
+See the examples/ directory for detailed usage examples.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## License
+
+See LICENSE file for details.
